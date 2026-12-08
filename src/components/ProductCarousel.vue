@@ -22,25 +22,30 @@ watch(
 </script>
 
 <template>
-  <div class="flex flex-col gap-4 w-full md:w-1/2">
-    <img
-      :src="selectedImage"
-      :alt="title"
-      width="500"
-      height="500"
-      class="w-full max-w-[500px] aspect-square object-contain"
-    />
-    <ul class="flex gap-2 overflow-x-auto">
-      <li v-for="(image, index) in allImages" :key="image" class="shrink-0">
+  <div class="flex w-full flex-col gap-4">
+    <div class="aspect-square overflow-hidden rounded-2xl border border-stone-200 bg-white">
+      <img
+        :src="selectedImage"
+        :alt="title"
+        width="600"
+        height="600"
+        class="size-full object-contain p-8"
+      />
+    </div>
+    <ul class="flex gap-3 overflow-x-auto p-1">
+      <!-- index dans la clé : la miniature peut aussi apparaître dans images -->
+      <li v-for="(image, index) in allImages" :key="`${index}-${image}`" class="shrink-0">
         <button
           type="button"
           :aria-label="`Show image ${index + 1} of ${title}`"
           :aria-pressed="image === selectedImage"
-          class="rounded-lg border-2"
-          :class="image === selectedImage ? 'border-blue-500' : 'border-transparent'"
+          class="block overflow-hidden rounded-xl border-2 bg-white transition-colors"
+          :class="
+            image === selectedImage ? 'border-brand-600' : 'border-stone-200 hover:border-stone-400'
+          "
           @click="selectedImage = image"
         >
-          <img :src="image" alt="" class="w-24 h-24 object-cover rounded-lg" />
+          <img :src="image" alt="" width="80" height="80" class="size-20 object-contain p-1" />
         </button>
       </li>
     </ul>
