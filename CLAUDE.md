@@ -11,8 +11,9 @@ Code dans `src/` (`pages/`, `components/`, `composables/`, `stores/`, `router/`)
 
 ## Commandes
 - `npm run dev` / `npm run build` (inclut type-check) / `npm run type-check`
-- `npm run lint` (oxlint + eslint, avec `--fix`) / `npm run format`
-- `npm run test:unit` (Vitest, tests dans `src/**/__tests__/`) ; un seul fichier : `npx vitest run src/__tests__/App.spec.ts`
+- `npm run lint` (oxlint + eslint, avec `--fix`) / `npm run check:lint` (sans fix, utilisé en CI) / `npm run format`
+- `npm run test:unit` (Vitest, un passage) / `npm run test:watch` ; tests dans `src/**/__tests__/` ; un seul fichier : `npx vitest run src/__tests__/App.spec.ts`
+- CI (`.github/workflows/ci.yml`, sur PR et push `main`) : check:lint → type-check → test:unit → build-only
 - `npm run test:e2e` (Playwright, dans `e2e/` ; `npx playwright install` au premier lancement)
 
 ## Conventions
