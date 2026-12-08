@@ -1,27 +1,42 @@
 <script setup lang="ts">
-import ProductCard from '@/components/ProductCard.vue';
-import ProductCardSkeleton from '@/components/ProductCardSkeleton.vue';
+import ErrorState from '@/components/ErrorState.vue'
+import ProductCard from '@/components/ProductCard.vue'
+import ProductCardSkeleton from '@/components/ProductCardSkeleton.vue'
 import { useProducts } from '@/composables/useProducts'
 
 const { products, loading, error, fetchProducts } = useProducts()
 </script>
+
 <template>
-  <div class="home">
-    <h1 class="text-2xl font-bold mb-4">Welcome to the Home Page</h1>
-    <div v-if="error" class="text-red-500">
-      <span role="alert">Error: {{ error }}</span>
-      <button @click="fetchProducts" type="button"
-        class="mt-2 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Retry</button>
-    </div>
-    <div v-else class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-8">
+  <section aria-labelledby="products-heading">
+    <header class="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h1 id="products-heading" class="text-3xl font-bold tracking-tight sm:text-4xl">
+          Our products
+        </h1>
+        <p class="mt-2 text-stone-600">Hand-picked essentials, delivered to your door.</p>
+      </div>
+      <p v-if="!loading && !error && products.length > 0" class="text-sm text-stone-500">
+        {{ products.length }} products
+      </p>
+    </header>
+
+    <ErrorState v-if="error" :message="error" @retry="fetchProducts" />
+
+    <div v-else class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       <template v-if="loading">
-        <p class="text-gray-700 sr-only" role="status">Loading products...</p>
-        <ProductCardSkeleton v-for="n in 16" :key="n" aria-hidden="true" />
+        <p class="sr-only" role="status">Loading products…</p>
+        <ProductCardSkeleton v-for="n in 8" :key="n" aria-hidden="true" />
       </template>
-      <p v-else-if="products.length === 0" class="text-gray-700 col-span-full">No products available.</p>
+      <p
+        v-else-if="products.length === 0"
+        class="col-span-full rounded-2xl border border-dashed border-stone-300 p-12 text-center text-stone-500"
+      >
+        No products available right now.
+      </p>
       <template v-else>
         <ProductCard v-for="product in products" :key="product.id" :product="product" />
       </template>
     </div>
-  </div>
+  </section>
 </template>

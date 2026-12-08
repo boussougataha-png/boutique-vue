@@ -28,7 +28,7 @@ describe('App', () => {
     await flushPromises()
 
     // 3. VÉRIFIER
-    expect(wrapper.text()).toContain('Welcome to the Home Page')
+    expect(wrapper.text()).toContain('Our products')
     expect(fakeFetch).toHaveBeenCalledWith('https://dummyjson.com/products')
   })
 })
